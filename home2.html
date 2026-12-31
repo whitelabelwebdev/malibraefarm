@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mali Brae Farm | A storybook wedding venue in the Southern Highlands</title>
+<meta name="description" content="Mali Brae Farm is a family-run wedding venue on 90 acres in Moss Vale, in the Southern Highlands of New South Wales.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Montserrat;font-weight:300;font-display:swap;src:url(assets/montserrat-300.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(assets/montserrat-500.woff2) format("woff2")}
+/* Italiana stands in for Lovely May Regular until the web licence is bought */
+@font-face{font-family:Heading;font-weight:400;font-display:swap;src:url(assets/italiana-400.woff2) format("woff2")}
+:root{--sage:#e1e8dc;--line:#bcc8b6;--leaf:#4d5c48;--ink:#262d25;--gut:clamp(18px,4.6vw,72px);--bar:76px;--turn:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.75 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Heading,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1,h2{text-transform:uppercase}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:4px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:26px;background:var(--leaf);color:#fff;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--leaf);transition:background .3s,color .3s,box-shadow .3s}
+.pill,.ctl,.ctl button{flex:none}
+.pill:hover{background:transparent;color:var(--leaf)}
+.pill.pale{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #fff}
+.pill.pale:hover{background:transparent;color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:90}.skip:focus{left:0}
+
+/* rotating photos */
+.rot{position:relative;overflow:hidden;background:var(--sage)}
+.rot figure{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
+.rot .on{opacity:1;visibility:visible;transition:opacity 1s}
+.rot img{width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,50%)}
+.ctl{display:inline-flex;align-items:center}
+.ctl button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .25s}
+.ctl button:hover{background:rgba(77,92,72,.14)}
+.ctl span{font-weight:500;font-size:14px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* header sits on the hero photo, then turns white */
+header{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;gap:14px 26px;padding:0 var(--gut);color:#fff;transition:background .4s,color .4s}
+header .logo{position:relative;display:block;width:clamp(168px,20vw,270px);margin-right:auto}
+.logo img+img{position:absolute;inset:0;opacity:0}
+.logo img{transition:opacity .4s}
+header .logo::after{content:"";position:absolute;inset:-12px 0}
+header.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.solid .logo img:first-child{opacity:0}header.solid .logo img+img{opacity:1}
+header a.txt{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;font-size:14.5px;text-decoration:none;white-space:nowrap}
+header a.txt:hover{text-decoration:underline;text-underline-offset:6px}
+header .pill{min-height:44px;padding:0 24px;font-size:14.5px}
+header:not(.solid) .pill{display:none}
+header:not(.solid) :focus-visible{outline-color:#fff}
+.burger{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;font-size:14.5px}
+.burger i{width:28px;height:10px;border-block:1.5px solid;transition:height .3s}
+.burger:hover i{height:14px}
+
+/* menu: names on the left, the farm on the right */
+.panel{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:1.1fr 1fr;background:#fff;visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .7s var(--turn),visibility 0s .7s}
+.panel.open{visibility:visible;clip-path:inset(0);transition:clip-path .7s var(--turn)}
+.panel>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:16px var(--gut) 28px;overflow-y:auto}
+.panel .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.panel .top img{width:clamp(168px,18vw,230px)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li a{display:inline-block;font-family:Heading,serif;font-size:clamp(29px,min(4.2vw,6.6vh),58px);line-height:1.12;padding:.14em 0;text-decoration:none;transition:transform .35s}
+.panel li a:hover,.panel li a:focus-visible{transform:translateX(16px)}
+.panel .reach{display:flex;flex-wrap:wrap;gap:0 26px;font-weight:500;font-size:15px}
+.panel .reach a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.panel .rot figure{transition-duration:.5s}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:520px;background:#07060a;color:#fff;overflow:hidden}
+.hero .rot,.hero canvas{position:absolute;inset:0;width:100%;height:100%;background:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,5,10,.8),rgba(5,5,10,.5) 30%,transparent 48%,transparent 62%,rgba(5,5,10,.8))}
+.hero h1{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:calc(var(--bar) + clamp(8px,2.6vh,30px));text-align:center;font-size:clamp(32px,min(4.5vw,9.4vh),80px);max-width:27ch;margin:0 auto}
+.hero .foot{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(18px,4vh,40px);display:flex;align-items:flex-end;gap:20px 40px}
+.hero .foot p{max-width:42ch;font-weight:500;font-size:16px;line-height:1.6}
+.hero .foot .ctl{margin-left:auto}
+.hero .ctl button:hover{background:rgba(255,255,255,.2)}
+.hero :focus-visible{outline-color:#fff}
+
+/* the book. Flat pages by default; .on lifts it into a book that turns with the scroll */
+.pages{display:grid;grid-template-columns:1fr 1fr}
+.leaf{display:contents}
+.pg.pic{padding:clamp(16px,2vw,28px)}
+.pg.pic .rot{width:100%;height:100%;min-height:62vw}
+.pg.say{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,80px)}
+.say h2{font-size:clamp(35px,4.3vw,70px)}
+.say p{margin-top:clamp(14px,2.4vh,26px);max-width:44ch}
+.say p+p{margin-top:.8em}
+.say .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:clamp(18px,3.4vh,36px)}
+.marks{display:none}
+.on .stage{position:sticky;top:0;height:100svh;background:var(--sage);padding:calc(var(--bar) + 18px) var(--gut) 0;display:flex;flex-direction:column}
+.on .pages{position:relative;display:block;flex:1;width:min(100%,1380px);margin:0 auto;perspective:2600px;perspective-origin:50% 45%;filter:drop-shadow(0 18px 26px rgba(50,64,44,.22))}
+.on .pages::before,.on .pages::after{content:"";position:absolute;width:50%;top:3px;bottom:-7px;background:repeating-linear-gradient(90deg,#fff 0 2px,var(--line) 2px 3px)}
+.on .pages::before{left:-7px}.on .pages::after{right:-7px}
+.on .leaf{display:block;position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.on .pg{position:absolute;top:0;width:50%;height:100%;background:#fff;overflow:hidden}
+.on .base.pic{left:0;z-index:1}.on .base.say{left:50%;z-index:1}
+.on .leaf .pg{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.on .leaf .pic{transform:rotateY(180deg)}
+.on .pg.pic .rot{min-height:0}
+.on .say{padding:20px clamp(28px,5vw,84px)}
+.on .say h2{font-size:clamp(34px,min(4.3vw,9vh),70px)}
+.on .pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(40,50,35,.2),rgba(40,50,35,.05) 5%,transparent 13%)}
+.on .pic::after{background:linear-gradient(270deg,rgba(40,50,35,.26),rgba(40,50,35,.06) 5%,transparent 13%)}
+.on .pg::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:#2a3325;opacity:var(--sh,0)}
+.on .marks{display:flex;justify-content:center;gap:clamp(14px,3vw,46px);min-height:62px;align-items:center}
+.marks button{position:relative;min-height:44px;font-weight:500;font-size:14.5px;white-space:nowrap}
+.marks button::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--turn)}
+.marks [aria-current]::after{transform:none}
+
+/* ceremony locations: five panels, one open at a time */
+.vows{padding:clamp(72px,10vw,150px) var(--gut) clamp(64px,8vw,120px)}
+.vows .head{display:grid;grid-template-columns:1.3fr 1fr;gap:20px clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.vows h2{font-size:clamp(35px,5vw,80px)}
+.fan{display:flex;gap:10px;height:min(74vh,620px);min-height:400px}
+.fan button{position:relative;flex:1 1 0;overflow:hidden;color:#fff;text-align:left;transition:flex-grow .9s var(--turn)}
+.fan button.open{flex-grow:6.4}
+.fan img{position:absolute;left:50%;top:0;height:100%;width:max(100%,56vw);max-width:none;transform:translateX(-50%);object-fit:cover;transition:filter .8s}
+.fan button:not(.open) img{filter:brightness(.72) saturate(.8)}
+.fan button::before{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,rgba(8,12,6,.72))}
+.fan b{position:absolute;z-index:2;left:50%;bottom:24px;font:400 clamp(20px,1.7vw,26px)/1 Heading,serif;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap}
+.fan .open b{left:28px;font-size:clamp(28px,3.2vw,50px);writing-mode:horizontal-tb;transform:none;animation:say .7s .35s both}
+@keyframes say{from{opacity:0;transform:translateY(14px)}}
+.fan i{position:absolute;z-index:2;left:0;bottom:0;height:4px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.fan .open i{transform:scaleX(var(--t,0))}
+.vows .ctl{margin-top:12px}
+
+/* footer */
+.ask{display:grid;grid-template-columns:1fr 1fr;background:var(--sage)}
+.ask .rot{min-height:clamp(420px,46vw,720px)}
+.ask .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(48px,6vw,110px) var(--gut) clamp(48px,6vw,110px) clamp(28px,6vw,110px)}
+.ask h2{font-size:clamp(35px,4.2vw,68px)}
+.ask .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:clamp(22px,2.6vw,38px) 0 clamp(26px,3vw,46px)}
+.ask ul{list-style:none;margin:0;padding:0;width:100%}
+.ask li{border-top:1px solid var(--line)}
+.ask li a{display:flex;align-items:center;gap:16px;min-height:56px;text-decoration:none;font-size:clamp(16px,1.25vw,19px);transition:padding .35s}
+.ask li a:hover{padding-left:12px}
+.base-foot{padding:clamp(34px,4vw,56px) var(--gut) 26px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 34px}
+.row .logo{width:230px}
+.row nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.row nav a,.last a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
+.row nav a:hover,.last a:hover{text-decoration:underline;text-underline-offset:6px}
+.awards{display:flex;gap:22px;align-items:center;list-style:none;margin:0;padding:0}
+.awards img{width:auto;height:66px}
+.last{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.last div{display:flex;flex-wrap:wrap;gap:0 24px}
+
+/* reveals */
+.mo .up{opacity:0;transform:translateY(34px);transition:opacity .9s,transform 1s cubic-bezier(.16,.8,.2,1)}
+.mo .up.in{opacity:1;transform:none}
+.mo .hero h1{animation:mist 1.9s .2s both}
+@keyframes mist{from{opacity:0;filter:blur(16px);letter-spacing:.12em}}
+.mo .hero .foot{animation:say 1s 1.1s both}
+.mo .hero .rot img{transform:scale(1.09);transition:transform 6s ease-out}
+.mo .hero .rot .on img{transform:none}
+
+@media(max-width:900px){
+  :root{--bar:68px}
+  header a.txt{display:none}
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .panel .rot{display:none}
+  .panel li a{font-size:clamp(28px,min(9vw,5.6vh),50px)}
+  /* phones and tablets: the page sits over the foot of its photo, like a book laid open */
+  .pages{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .pg.pic{padding:0}
+  .pg.pic .rot{min-height:0;aspect-ratio:4/5;max-height:74svh}
+  .pg.say{position:relative;z-index:2;margin:-56px 0 0 var(--gut);background:#fff;padding:34px var(--gut) 60px 28px}
+  .leaf .pg.pic .rot{max-height:74svh}
+  .leaf:nth-of-type(even) .say{margin:-56px var(--gut) 0 0;padding:34px 24px 60px var(--gut)}
+  .say .ctl{margin-left:-12px}
+  .hero .foot{flex-wrap:wrap;gap:14px 10px}
+  .hero .foot p{flex-basis:100%}
+  .vows .head{grid-template-columns:minmax(0,1fr)}
+  .fan{flex-direction:column;height:auto;min-height:0;gap:8px}
+  .fan button{flex:none;width:100%;height:66px;transition:height .8s var(--turn)}
+  .fan button.open{height:min(92vw,56svh)}
+  .fan img{width:100%}
+  .fan button::before{inset:0}
+  .fan b,.fan .open b{left:20px;bottom:22px;writing-mode:horizontal-tb;transform:none;font-size:24px}
+  .fan .open b{font-size:32px}
+  .ask{grid-template-columns:minmax(0,1fr)}
+  .ask .rot{min-height:0;aspect-ratio:4/3}
+  .ask .txt{padding:44px var(--gut) 52px}
+}
+@media(max-width:600px){
+  body{font-size:16.5px}
+  header{gap:12px}
+  header .pill{display:none}
+  .hero .foot p{font-size:15px}
+  .hero::after{background:linear-gradient(rgba(5,5,10,.8),rgba(5,5,10,.45) 26%,transparent 40%,rgba(5,5,10,.55) 60%,rgba(5,5,10,.94) 82%)}
+  .row{flex-direction:column;align-items:flex-start}
+  .row nav{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .awards{flex-wrap:wrap;gap:18px 24px}
+}
+@media(max-width:374px){.say h2,.vows h2,.ask h2{font-size:10vw}.pg.say{padding-inline:20px!important}}
+@media(max-height:480px) and (orientation:landscape){.hero{min-height:360px}.hero .foot p{display:none}.pg.pic .rot{aspect-ratio:16/9;max-height:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to content</a>
+<header id="head">
+  <a class="logo" href="#top"><img src="assets/logo-white.png" width="1114" height="164" alt="Mali Brae Farm weddings and events"><img src="assets/logo-dark.png" width="1114" height="164" alt=""></a>
+  <a class="txt" href="https://malibraefarm.com.au/planning-space/"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 9h11v8h-11zM7 9V6.500a3 3 0 0 1 6 0V9"/></svg>Planning Space</a>
+  <a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="panel"><i></i>Menu</button>
+</header>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Menu">
+  <div>
+    <div class="top"><img src="assets/logo-dark.png" width="1114" height="164" alt="Mali Brae Farm"><button class="burger shut" type="button"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>Close</button></div>
+    <ul>
+      <li><a href="https://malibraefarm.com.au/about-the-team/">About the Team</a></li>
+      <li><a href="#ceremony">Ceremony Locations</a></li>
+      <li><a href="https://malibraefarm.com.au/the-barn/">The Barn</a></li>
+      <li><a href="https://malibraefarm.com.au/gallery/">Gallery</a></li>
+      <li><a href="https://malibraefarm.com.au/testimonials/">Testimonials</a></li>
+      <li><a href="https://malibraefarm.com.au/contact/">Contact</a></li>
+      <li><a href="https://malibraefarm.com.au/planning-space/">Planning Space</a></li>
+    </ul>
+    <div class="reach"><a href="tel:+61457538303">0457 538 303</a><a href="mailto:info@malibraefarm.com.au">info@malibraefarm.com.au</a></div>
+  </div>
+  <div class="rot" aria-hidden="true">
+    <figure class="on"><img loading="lazy" src="assets/hero.jpg" alt=""></figure><figure><img loading="lazy" src="assets/experience-2.jpg" alt=""></figure><figure><img loading="lazy" src="assets/details-3.jpg" alt=""></figure><figure><img loading="lazy" src="assets/experience-4.jpg" alt=""></figure><figure><img loading="lazy" src="assets/experience-1.jpg" alt=""></figure><figure><img loading="lazy" src="assets/cattle.jpg" alt=""></figure><figure><img loading="lazy" src="assets/details-1.jpg" alt=""></figure>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Welcome">
+    <div class="rot" id="s0" role="group" aria-label="Photos of the farm at night">
+      <figure class="on" style="--y:12%"><img src="assets/closing.jpg" alt="Couple dancing in front of the stone ruins, lit up at night" fetchpriority="high"></figure>
+      <figure style="--y:12%"><img loading="lazy" src="assets/closing-2.jpg" alt="First dance surrounded by guests holding sparklers"></figure>
+      <figure style="--x:36%;--y:30%"><img loading="lazy" src="assets/closing-3.jpg" alt="Reception glowing through the windows after sunset"></figure>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <h1>A wedding venue straight out of a storybook</h1>
+    <div class="foot">
+      <p>90 acres of idyllic and picturesque grounds in the Southern Highlands, exclusive to you and your event.</p>
+      <a class="pill pale" href="https://malibraefarm.com.au/contact/">Start planning</a>
+      <div class="ctl" data-for="s0"></div>
+    </div>
+  </section>
+
+  <section class="book" id="story" aria-label="The farm, page by page">
+    <div class="stage">
+      <div class="pages">
+        <div class="pg pic base"><div class="rot" id="s1" role="group" aria-label="Photos of the property">
+          <figure class="on" style="--x:30%"><img loading="lazy" src="assets/cattle.jpg" alt="Three Highland cattle on the hillside"></figure>
+          <figure style="--x:58%"><img loading="lazy" src="assets/property-1.jpg" alt="The farm from above at sunset, with an avenue of trees, green hills and dams"></figure>
+          <figure style="--x:55%"><img loading="lazy" src="assets/property-3.jpg" alt="Couple standing under a willow by the water"></figure>
+          <figure style="--x:62%"><img loading="lazy" src="assets/property-2.jpg" alt="Newlyweds on the timber jetty beside the old boat shed"></figure>
+        </div></div>
+        <div class="leaf">
+          <div class="pg say"><h2>The Property</h2>
+            <p>Rolling hills, lush countryside and dazzling dams, with Highland cattle for neighbours. For your wedding, all 90 acres are yours.</p>
+            <div class="act"><a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a><div class="ctl" data-for="s1"></div></div></div>
+          <div class="pg pic"><div class="rot" id="s2" role="group" aria-label="Photos around the farm gardens">
+            <figure class="on" style="--x:42%"><img loading="lazy" src="assets/stay-2.jpg" alt="Guests gathering beneath a grand old pine in the late afternoon"></figure>
+            <figure><img loading="lazy" src="assets/stay-1.jpg" alt="White glasshouse at the end of a brick garden path"></figure>
+            <figure style="--x:48%"><img loading="lazy" src="assets/stay-3.jpg" alt="The stone ruins seen beneath the branches of a pine"></figure>
+          </div></div>
+        </div>
+        <div class="leaf">
+          <div class="pg say"><h2>The Accommodation</h2>
+            <p>The cabin on the farm is there for the two of you on your wedding night.</p>
+            <p>For your guests, the planning space has a list of recommended local accommodation.</p>
+            <div class="act"><a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a><div class="ctl" data-for="s2"></div></div></div>
+          <div class="pg pic"><div class="rot" id="s3" role="group" aria-label="Photos of tables and food">
+            <figure class="on"><img loading="lazy" src="assets/details-3.jpg" alt="Reception tables leading to a brick fireplace dressed with greenery and a chandelier"></figure>
+            <figure style="--x:36%"><img loading="lazy" src="assets/details-2.jpg" alt="Board of bruschetta resting on a stone wall in the garden"></figure>
+            <figure><img loading="lazy" src="assets/details-1.jpg" alt="Long timber table set with linen napkins, menus and red flowers"></figure>
+            <figure style="--x:66%"><img loading="lazy" src="assets/details-4.jpg" alt="Dessert tarts and layered dessert glasses by candlelight"></figure>
+          </div></div>
+        </div>
+        <div class="leaf">
+          <div class="pg say"><h2>The Details</h2>
+            <p>From the ceremony to the reception, your wedding moves seamlessly from one exquisite space to the next. Our team brings your vision, no matter how simple or grand, into a beautiful reality.</p>
+            <div class="act"><a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a><div class="ctl" data-for="s3"></div></div></div>
+          <div class="pg pic"><div class="rot" id="s4" role="group" aria-label="Photos of weddings at the farm">
+            <figure class="on" style="--x:46%"><img loading="lazy" src="assets/experience-4.jpg" alt="Newlyweds walking back up the aisle through a shower of petals"></figure>
+            <figure style="--x:48%"><img loading="lazy" src="assets/experience-1.jpg" alt="Bride raising her bouquet as the wedding party applauds"></figure>
+            <figure style="--x:49%"><img loading="lazy" src="assets/hero.jpg" alt="Newlyweds embracing in a paddock at dusk while Highland cattle look on"></figure>
+          </div></div>
+        </div>
+        <div class="pg say base"><h2>The Experience</h2>
+          <p>Lovingly run by the Dark family, Mali Brae Farm takes a bespoke and personalised approach to every wedding. We want you to feel cherished from start to finish.</p>
+          <div class="act"><a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a><div class="ctl" data-for="s4"></div></div></div>
+      </div>
+      <div class="marks" role="group" aria-label="Turn to a page"><button type="button">The Property</button><button type="button">The Accommodation</button><button type="button">The Details</button><button type="button">The Experience</button></div>
+    </div>
+  </section>
+
+  <section class="vows" id="ceremony" aria-labelledby="h-vows">
+    <div class="head up">
+      <h2 id="h-vows">Where do you want to say “I do”?</h2>
+      <p>Choose from five ceremony locations on the farm, with views of rolling hills and lush countryside. If the weather turns, The Indoor Pavilion is a beautiful setting too.</p>
+    </div>
+    <div class="fan up">
+      <button type="button" class="open" aria-pressed="true"><img loading="lazy" src="assets/experience-2.jpg" alt=""><b>The Ruins</b><i></i></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="assets/place-pavilion.jpg" alt=""><b>The Indoor Pavilion</b><i></i></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="assets/place-gumtrees.jpg" alt=""><b>The Gumtrees</b><i></i></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="assets/place-cherry.jpg" alt=""><b>The Cherry Tree Walk</b><i></i></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="assets/property-1.jpg" alt=""><b>The Plane Trees</b><i></i></button>
+    </div>
+    <div class="ctl" id="fanctl"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="ask">
+    <div class="rot" id="s5" role="group" aria-label="Photos of couples at the farm">
+      <figure class="on" style="--x:38%"><img loading="lazy" src="assets/hero-2.jpg" alt="Couple in long green grass as the sun sets over the farm"></figure>
+      <figure style="--x:46%"><img loading="lazy" src="assets/hero-3.jpg" alt="Newlyweds on the timber jetty beside the old boat shed"></figure>
+      <figure style="--x:30%"><img loading="lazy" src="assets/cattle.jpg" alt="Three Highland cattle on the hillside"></figure>
+    </div>
+    <div class="txt">
+      <h2 class="up">Start planning your dream wedding with us</h2>
+      <div class="act"><a class="pill" href="https://malibraefarm.com.au/contact/">Start planning</a><div class="ctl" data-for="s5"></div></div>
+      <ul>
+        <li><a href="tel:+61457538303"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-tel"/></svg>0457 538 303</a></li>
+        <li><a href="tel:+61415770852"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-tel"/></svg>0415 770 852</a></li>
+        <li><a href="mailto:info@malibraefarm.com.au"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 4.500h15v11h-15zM2.500 5l7.500 6 7.500-6"/></svg>info@malibraefarm.com.au</a></li>
+        <li><a href="https://maps.app.goo.gl/gAgs2rpjBEM7cBnVA"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.500s5.500-5 5.500-9.300a5.500 5.500 0 0 0-11 0c0 4.300 5.500 9.300 5.500 9.300z"/><circle cx="10" cy="8" r="2"/></svg>562 Nowra Rd, Moss Vale NSW 2577</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="base-foot">
+    <div class="row">
+      <img class="logo" src="assets/logo-dark.png" width="1114" height="164" alt="Mali Brae Farm" loading="lazy">
+      <nav aria-label="Footer">
+        <a href="https://malibraefarm.com.au/about-the-team/">About the Team</a><a href="#ceremony">Ceremony Locations</a><a href="https://malibraefarm.com.au/the-barn/">The Barn</a><a href="https://malibraefarm.com.au/gallery/">Gallery</a><a href="https://malibraefarm.com.au/testimonials/">Testimonials</a><a href="https://malibraefarm.com.au/contact/">Contact</a><a href="https://malibraefarm.com.au/planning-space/">Planning Space</a>
+      </nav>
+      <ul class="awards" aria-label="Awards">
+        <li><img loading="lazy" src="assets/award-champion.png" alt="Australian Small Business Champion Awards 2018 winner"></li>
+        <li><img loading="lazy" src="assets/award-abia.png" alt="ABIA Wedding Industry Awards winner and finalist"></li>
+        <li><img loading="lazy" src="assets/award-equally-wed.png" alt="Equally Wed partner"></li>
+        <li><img loading="lazy" src="assets/award-easy-weddings.png" alt="Easy Weddings five star award 2019"></li>
+      </ul>
+    </div>
+    <div class="row last"><span>© Mali Brae Farm. All rights reserved.</span><div><a href="https://www.instagram.com/malibraefarm/">Instagram</a><a href="https://www.facebook.com/Malibraefarmweddingsevents">Facebook</a><a href="#top">Back to top</a></div></div>
+  </div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tel" viewBox="0 0 20 20"><path d="M6.500 3.500H4.600C3.700 3.500 3 4.300 3.100 5.200c.6 6.200 5.500 11.100 11.700 11.700.9.1 1.700-.6 1.700-1.500v-1.900l-3.600-1.400-1.500 1.600a11 11 0 0 1-5-5l1.600-1.500z"/></symbol></svg>
+
+<script>
+{
+  const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,EVERY=3500;
+  const P={prev:'M13 4 7 10l6 6',next:'m7 4 6 6-6 6',pause:'M7 4v12M13 4v12',play:'M7 4l9 6-9 6z'};
+  const svg=k=>`<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+  const visible=(el,cb)=>new IntersectionObserver(es=>cb(es.at(-1).isIntersecting),{threshold:.12}).observe(el);
+
+  // every photo set changes on its own, with arrows, swipe and pause
+  const player=(ctl,n,show,box,may=()=>true)=>{
+    let i=0,t=0,on=!calm,seen=false;
+    ctl.innerHTML=`<button type="button" aria-label="Previous photo">${svg('prev')}</button><span></span><button type="button" aria-label="Next photo">${svg('next')}</button><button type="button"></button>`;
+    const [a,b,c]=$$('button',ctl),lab=$('span',ctl);
+    const go=k=>{i=(k+n)%n;t=0;lab.textContent=`${i+1} of ${n}`;show(i)};
+    const tog=()=>{c.innerHTML=svg(on?'pause':'play');c.setAttribute('aria-label',on?'Pause photos':'Play photos')};
+    a.onclick=()=>go(i-1);b.onclick=()=>go(i+1);c.onclick=()=>{on=!on;tog()};
+    visible(box,v=>seen=v);tog();go(0);
+    setInterval(()=>{if(on&&seen&&!document.hidden&&may()&&(t+=100)>=EVERY)go(i+1);box.style.setProperty('--t',on?t/EVERY:0)},100);
+    return {go,get i(){return i}};
+  };
+  let spread=0,book3d=false;
+  $$('.ctl[data-for]').forEach(ctl=>{
+    const box=document.getElementById(ctl.dataset.for),pics=$$('figure',box),k=+ctl.dataset.for[1];
+    const p=player(ctl,pics.length,i=>pics.forEach((f,j)=>f.classList.toggle('on',i===j)),box,()=>!book3d||k<1||k>4||k-1===spread);
+    let x;box.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)p.go(p.i+(d<0?1:-1))});
+  });
+
+  // ceremony panels
+  const fan=$('.fan'),doors=$$('button',fan);
+  const fp=player($('#fanctl'),doors.length,i=>doors.forEach((d,j)=>{d.classList.toggle('open',i===j);d.setAttribute('aria-pressed',i===j)}),fan);
+  doors.forEach((d,j)=>d.addEventListener('click',()=>fp.go(j)));
+
+  // the book
+  const book=$('.book'),pages=$('.pages'),leaves=$$('.leaf'),says=$$('.say'),marks=$$('.marks button');
+  const wide=matchMedia('(min-width:901px) and (min-height:540px)');
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const step=()=>innerHeight*1.05;
+  const mode=()=>{book3d=wide.matches&&!calm;book.classList.toggle('on',book3d);book.style.height=book3d?innerHeight+step()*3+'px':'';if(!book3d){leaves.forEach(l=>l.style.cssText='');$$('.pg').forEach(p=>p.style.cssText='');says.forEach(s=>s.inert=false)}turn()};
+  const turn=()=>{
+    if(!book3d)return;
+    const p=Math.max(0,Math.min(3,(scrollY-book.offsetTop)/step()));let done=0;
+    leaves.forEach((l,i)=>{
+      const f=ease(Math.max(0,Math.min(1,(p-i-.3)/.5)));if(f>.5)done=i+1;
+      l.style.transform=`rotateY(${-180*f}deg)`;l.style.zIndex=f>0&&f<1?30:f===1?10+i:20-i;
+      const sh=Math.sin(f*Math.PI)*.3;l.children[0].style.setProperty('--sh',sh.toFixed(3));l.children[1].style.setProperty('--sh',sh.toFixed(3));
+    });
+    spread=done;says.forEach((s,i)=>s.inert=i!==done);
+    marks.forEach((m,i)=>i===done?m.setAttribute('aria-current','true'):m.removeAttribute('aria-current'));
+  };
+  marks.forEach((m,i)=>m.addEventListener('click',()=>scrollTo({top:book.offsetTop+step()*i+2,behavior:'smooth'})));
+  wide.addEventListener('change',mode);let rw=innerWidth,rh=innerHeight;
+  addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-rh)>120||book3d){rw=innerWidth;rh=innerHeight;mode()}});
+  const head=$('#head');let due=false;
+  const tick=()=>{due=false;head.classList.toggle('solid',scrollY>$('.hero').offsetHeight-90);turn()};
+  addEventListener('scroll',()=>{if(!due){due=true;requestAnimationFrame(tick)}},{passive:true});mode();tick();
+
+  // menu
+  const open=$('#head .burger'),panel=$('#panel'),shut=$('.shut'),peek=$$('.rot figure',panel);
+  const set=o=>{panel.classList.toggle('open',o);open.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';(o?shut:open).focus({preventScroll:true})};
+  open.onclick=()=>set(true);shut.onclick=()=>set(false);
+  $$('li a',panel).forEach((a,i)=>{const s=()=>peek.forEach((f,j)=>f.classList.toggle('on',i===j));a.addEventListener('pointerenter',s);a.addEventListener('focus',s);a.addEventListener('click',()=>set(false))});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);if(e.key==='Tab'){const f=$$('a,button',panel),a=f[0],z=f.at(-1);if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+  if(!calm){
+    document.documentElement.classList.add('mo');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+    $$('.up').forEach(e=>io.observe(e));
+    // warm sparks rising through the night photos
+    const c=$('.hero canvas'),g=c.getContext('2d'),box=c.parentElement;let W,H,run=false,last=0,s=[];
+    const make=y=>({x:Math.random()*W,y:y??H+10,r:.7+Math.random()*1.9,v:12+Math.random()*30,w:Math.random()*6.3,b:Math.random()*6.3});
+    const size=()=>{const d=Math.min(2,devicePixelRatio);W=box.clientWidth;H=box.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);s=Array.from({length:W<700?22:52},()=>make(Math.random()*H))};
+    const draw=n=>{if(!run)return;const dt=Math.min(.05,(n-last)/1000);last=n;g.clearRect(0,0,W,H);
+      for(const p of s){p.y-=p.v*dt;p.w+=dt;p.b+=dt*3;p.x+=Math.sin(p.w)*12*dt;if(p.y<-10)Object.assign(p,make());
+        const a=(.35+.5*Math.abs(Math.sin(p.b)))*Math.min(1,p.y/(H*.45));g.fillStyle=`rgba(255,206,130,${a*.22})`;g.beginPath();g.arc(p.x,p.y,p.r*4,0,7);g.fill();g.fillStyle=`rgba(255,228,176,${a})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+      requestAnimationFrame(draw)};
+    size();new ResizeObserver(size).observe(box);
+    visible(box,v=>{if(v&&!run){run=true;last=performance.now();requestAnimationFrame(draw)}else run=v});
+  }
+}
+</script>
+</body>
+</html>

@@ -146,11 +146,9 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
 .soc .ico{width:21px;height:21px}
 .awards{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 40px;margin:0 var(--gut);padding:30px 0;border-block:1px solid #b9c5b3;list-style:none}
 .awards img{width:auto;height:96px}
-.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px var(--gut) 0;font-size:14.5px;font-weight:500}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px var(--gut) 24px;font-size:14.5px;font-weight:500}
 .end a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .end a .ico{transition:transform .3s}.end a:hover .ico{transform:translateY(-4px)}
-.mark{font-family:Heading,serif;text-transform:uppercase;white-space:nowrap;text-align:center;font-size:12.6vw;line-height:.86;color:var(--leaf);margin:26px 0 -.09em;max-width:none}
-.mark span{display:inline-block}
 
 /* motion: only when the visitor allows it */
 .mo h1 .w,.mo h2 .w{display:inline-block;overflow:hidden;padding:.06em .04em .05em;margin:-.06em -.04em -.05em;vertical-align:top}
@@ -166,11 +164,11 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
 .mo .rot .on img{transform:none}
 .mo #r0 .on:first-child img{animation:open 2.6s cubic-bezier(.16,.8,.2,1)}
 @keyframes open{from{transform:scale(1.18)}}
-.mo .mark span{transform:translateY(105%);transition:transform 1s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i)*.045s)}
-.mo .mark.in span{transform:none}
 .mo .awards li{opacity:0;transform:scale(.8);transition:opacity .6s,transform .6s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*.12s)}
 .mo .awards.in li{opacity:1;transform:none}
 
+header .logo{position:relative}header .logo::after{content:"";position:absolute;inset:-12px 0}
+@media(max-width:1500px){header{gap:20px}header .logo{width:230px}header ul{gap:16px}header nav a{font-size:14px}.door{padding:0 15px!important;gap:8px}}
 @media(max-width:1240px){
   header{grid-template-columns:auto auto;justify-content:space-between;padding-block:16px}
   header nav{display:none}
@@ -216,8 +214,8 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
   .cols{grid-template-columns:minmax(0,1fr)}
   .awards{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
   .awards img{height:88px}
-  .mark{margin-top:18px}
 }
+@media(max-width:374px){header{gap:12px}header .logo,.tight .logo{width:150px}.menu{padding:0 13px}.stay h2,h2{font-size:10.2vw}}
 @media(max-height:700px) and (min-width:761px){.hero h1{font-size:clamp(46px,5vw,80px)}.hero .rot img{object-position:var(--x,50%) var(--y,14%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -343,7 +341,6 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
     </div>
     <ul class="awards" aria-label="Awards"><li style="--i:0"><img loading="lazy" src="assets/award-champion.png" alt="Australian Small Business Champion Awards 2018 winner"></li><li style="--i:1"><img loading="lazy" src="assets/award-abia.png" alt="ABIA Wedding Industry Awards winner and finalist"></li><li style="--i:2"><img loading="lazy" src="assets/award-equally-wed.png" alt="Equally Wed partner"></li><li style="--i:3"><img loading="lazy" src="assets/award-easy-weddings.png" alt="Easy Weddings five star award 2019"></li></ul>
     <div class="end"><span>© Mali Brae Farm. All rights reserved.</span><a href="#top">Back to top <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M5 8l5-5 5 5"/></svg></a></div>
-    <p class="mark" aria-hidden="true">Mali Brae Farm</p>
   </div>
 </footer>
 
@@ -377,7 +374,6 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
   // reveals
   if(!calm){
     $$('h1,h2').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}"><i>${w}</i></span>`).join(' ')});
-    const m=$('.mark');m.innerHTML=[...m.textContent].map((c,i)=>c===' '?'&nbsp;':`<span style="--i:${i}">${c}</span>`).join('');
     $$('main section:not(.hero) p,main .act,.hero p,.hero .btn,.cols>div').forEach(e=>e.classList.add('rise'));
     $$('main section:not(.hero) .rot,.strip').forEach(e=>e.classList.add('wipe'));
     document.documentElement.classList.add('mo');
@@ -386,7 +382,6 @@ header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1);
     let wait=$$('.wipe');const peek=()=>{wait=wait.filter(w=>{const hit=w.getBoundingClientRect().top<innerHeight*.86;if(hit)w.classList.add('in');return !hit});if(!wait.length)removeEventListener('scroll',peek)};
     addEventListener('scroll',peek,{passive:true});requestAnimationFrame(()=>requestAnimationFrame(peek));
     requestAnimationFrame(()=>requestAnimationFrame(()=>$$('h1,h2,.rise,.awards').forEach(e=>io.observe(e))));
-    const io3=new IntersectionObserver(es=>{if(es[0].isIntersecting){m.classList.add('in');io3.disconnect()}});io3.observe($('.end'));
 
     // drifting petals, like the ones thrown at the ruins
     $$('.hero canvas,.closing canvas').forEach(c=>{
